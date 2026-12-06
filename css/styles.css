@@ -1,0 +1,338 @@
+/* ==========================================================
+   Complete Stride - Home Page Styles
+   Palette:  Primary #1A365D | Secondary #2B6CB0
+             Accent 1 #FF6B35 | Accent 2 #EDF2F7
+   Fonts:    Headings - Montserrat | Body - Roboto
+   ========================================================== */
+
+/* ---------- Variables ---------- */
+:root {
+    --primary: #1A365D;
+    --secondary: #2B6CB0;
+    --accent: #FF6B35;
+    --light: #EDF2F7;
+    --white: #FFFFFF;
+    --text: #1A202C;
+
+    --font-heading: "Montserrat", Arial, sans-serif;
+    --font-body: "Roboto", Arial, sans-serif;
+
+    --content-width: 1100px;
+    --gutter: 1.5rem;
+    /* keeps every section's content centered at the same width */
+    --side-pad: max(var(--gutter), calc((100% - var(--content-width)) / 2));
+}
+
+/* ---------- Reset / Base ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text);
+    background-color: var(--white);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+h2, h3, h4 {
+    font-family: var(--font-heading);
+    margin: 0;
+    line-height: 1.15;
+}
+
+p {
+    margin: 0;
+}
+
+/* ---------- Header / Navigation ---------- */
+body > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem var(--side-pad);
+    background-color: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 1px 4px rgba(26, 54, 93, 0.1);
+}
+
+body > header img {
+    height: 56px;
+    width: auto;
+}
+
+body > header ul {
+    display: flex;
+    gap: 1.75rem;
+}
+
+body > header a {
+    font-weight: 500;
+    color: var(--primary);
+    padding-bottom: 2px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+body > header a:hover,
+body > header a:focus-visible {
+    color: var(--secondary);
+    border-bottom-color: var(--accent);
+}
+
+/* ---------- Shared section spacing ---------- */
+body > section {
+    padding: 4rem var(--side-pad);
+}
+
+/* ---------- Hero (section 1) ---------- */
+body > section:nth-of-type(1) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 3rem;
+    background-color: var(--light);
+}
+
+body > section:nth-of-type(1) h2 {
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    font-weight: 800;
+    color: var(--primary);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+
+body > section:nth-of-type(1) p {
+    font-size: 1.15rem;
+    max-width: 34ch;
+    margin-bottom: 1.5rem;
+}
+
+body > section:nth-of-type(1) button {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--white);
+    background-color: var(--accent);
+    border: none;
+    border-radius: 6px;
+    padding: 0.75rem 1.75rem;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+body > section:nth-of-type(1) button:hover,
+body > section:nth-of-type(1) button:focus-visible {
+    background-color: #E55A28;
+    transform: translateY(-2px);
+}
+
+body > section:nth-of-type(1) > img {
+    width: 100%;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+/* ---------- About (section 2) ---------- */
+body > section:nth-of-type(2) {
+    background-color: var(--white);
+}
+
+body > section:nth-of-type(2) h3,
+body > section:nth-of-type(3) h3 {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--secondary);
+    margin-bottom: 0.5rem;
+}
+
+body > section:nth-of-type(2) h2 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 2rem;
+}
+
+body > section:nth-of-type(2) > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    margin-bottom: 2.5rem;
+}
+
+body > section:nth-of-type(2) h4 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+body > section:nth-of-type(2) > img {
+    width: 100%;
+    max-height: 260px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* ---------- Core Features (section 3) ---------- */
+body > section:nth-of-type(3) {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    background-color: var(--light);
+}
+
+/* heading and bottom banner span both columns */
+body > section:nth-of-type(3) h3,
+body > section:nth-of-type(3) > img {
+    grid-column: 1 / -1;
+}
+
+body > section:nth-of-type(3) h3 {
+    margin-bottom: 0;
+}
+
+/* feature cards */
+body > section:nth-of-type(3) > div {
+    background-color: var(--white);
+    border-radius: 10px;
+    padding: 1.25rem;
+    box-shadow: 0 2px 8px rgba(26, 54, 93, 0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+body > section:nth-of-type(3) > div:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(26, 54, 93, 0.15);
+}
+
+body > section:nth-of-type(3) > div img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+}
+
+/* card title (first p) and description (second p) */
+body > section:nth-of-type(3) > div p:first-of-type {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 0.35rem;
+}
+
+body > section:nth-of-type(3) > div p:last-of-type {
+    color: var(--text);
+}
+
+body > section:nth-of-type(3) > img {
+    width: 100%;
+    max-height: 260px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* ---------- Footer ---------- */
+body > footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding: 2rem var(--side-pad);
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+body > footer div p:first-child {
+    font-family: var(--font-heading);
+    letter-spacing: 0.03em;
+}
+
+body > footer div p:last-child {
+    font-size: 0.85rem;
+    opacity: 0.85;
+}
+
+body > footer ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+}
+
+body > footer a {
+    font-size: 0.9rem;
+    transition: color 0.2s;
+}
+
+body > footer a:hover,
+body > footer a:focus-visible {
+    color: var(--accent);
+}
+
+/* ---------- Tablet / Mobile ---------- */
+@media (max-width: 800px) {
+    body > section {
+        padding: 3rem var(--gutter);
+    }
+
+    body > section:nth-of-type(1),
+    body > section:nth-of-type(2) > div,
+    body > section:nth-of-type(3) {
+        grid-template-columns: 1fr;
+    }
+
+    body > section:nth-of-type(1) {
+        gap: 2rem;
+    }
+
+    body > section:nth-of-type(1) p {
+        max-width: none;
+    }
+}
+
+@media (max-width: 560px) {
+    body > header {
+        flex-direction: column;
+        align-items: flex-start;
+        position: static;
+    }
+
+    body > header ul {
+        gap: 1.25rem;
+    }
+
+    body > footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
